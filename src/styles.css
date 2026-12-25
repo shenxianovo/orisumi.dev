@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Less room: an open panel takes the place of the numbers; and still less: they stand above the picture. App.tsx asks for the same widths. */
+@custom-variant narrow (@media (max-width: 1100px));
+@custom-variant small (@media (max-width: 820px));
+
+/* Roles, not colors. */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-well: var(--well);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-glass: var(--glass);
+  --color-edge: var(--edge);
+  --color-pulse: var(--pulse);
+  --color-you: var(--you);
+  --font-sans: "Archivo Variable", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --ground: #ffffff; --well: rgb(0 0 0 / 0.05); --line: rgb(0 0 0 / 0.14);
+  --ink: #17191c; --muted: #646a72;
+  --glass: rgb(247 248 249 / 0.92); --edge: rgb(0 0 0 / 0.14); --pulse: #ff6a4d;
+  --floor-far: #eceeef; --floor-near: #dfe1e3; --speck: rgb(0 0 0 / 0.11); --pale: #dfe3e6; --lost: #ff4a26;
+  --you: #f7d800; /* the person: now, what they said, what they point at */
+}
+
+/* The picture goes dark in the evening, and what stands around it follows. */
+:root[data-dark], .dusk {
+  color-scheme: dark;
+  --ground: #0b0a0c; --well: rgb(255 255 255 / 0.09); --line: rgb(255 255 255 / 0.18);
+  --ink: #f1f1f3; --muted: #9b9aa3; --glass: rgb(20 19 22 / 0.92); --edge: rgb(255 255 255 / 0.3); --pulse: #d93a1c;
+  --floor-far: #141316; --floor-near: #0b0a0c; --speck: rgb(255 255 255 / 0.13); --pale: #2d2c32; --lost: #ff6a4d;
+}
+
+body { color: var(--ink); background: var(--ground); font-size: 14px; font-variant-numeric: tabular-nums; }
+
+/* Numbers in the voice of the signs in the picture. */
+.wide { font-family: var(--font-sans); font-stretch: 125%; font-weight: 800; letter-spacing: -0.02em; }
+
+@layer components {
+  .mark { cursor: pointer; transition: background-color 120ms ease-out, color 120ms ease-out, opacity 160ms ease-out; }
+  .mark.resting { background-color: var(--well); color: var(--ink); } /* below the hover, which a utility would cover */
+  /* A finger does not hover: what it touched would stay marked. */
+  @media (hover: hover) {
+    .mark:not(:disabled):hover { background-color: var(--ink); color: var(--ground); }
+    .mark:not(:disabled):hover .text-muted { color: inherit; }
+  }
+  .mark:focus-visible { outline: 2px solid var(--you); outline-offset: 2px; }
+  .brackets {
+    --b: linear-gradient(var(--ink), var(--ink));
+    background: var(--b) 0 0 / 12px 2px, var(--b) 0 0 / 2px 12px, var(--b) 100% 0 / 12px 2px, var(--b) 100% 0 / 2px 12px,
+      var(--b) 0 100% / 12px 2px, var(--b) 0 100% / 2px 12px, var(--b) 100% 100% / 12px 2px, var(--b) 100% 100% / 2px 12px;
+    background-repeat: no-repeat;
+  }
+}
+
+/* What opens is drawn before it is written: the line to it, the rail, then line by line out of the rail. What closes is all but gone at once. */
+@keyframes reveal { from { clip-path: inset(0 100% 0 0); transform: translateX(-1.25rem); } to { clip-path: inset(0); } }
+@keyframes tie { from { stroke-dashoffset: 1; } }
+@keyframes rail { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 -4px); } }
+@keyframes rail-flat { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-4px 0); } }
+.side .reveal { animation: reveal 340ms cubic-bezier(0.2, 0.7, 0.1, 1) calc(var(--wait) + var(--i) * 30ms) backwards; }
+.side { --wait: 40ms; }
+.side[data-state="opening"] { --wait: 300ms; }
+.side .tie { stroke-dasharray: 1; animation: tie 240ms ease-out 60ms backwards; }
+.side .rail { animation: rail 300ms cubic-bezier(0.3, 0, 0.1, 1) 180ms backwards; }
+@media (max-width: 820px) { .side .rail { animation-name: rail-flat; } }
+.side section { transition: opacity 160ms linear; }
+.side[data-waiting] section { opacity: 0.35; }
+.side[data-waiting] .list { pointer-events: none; }
+.side[data-state="leaving"] { opacity: 0; transition: opacity 110ms linear; }
+/* A list that goes on past its ends thins out there. A date stays in sight for as long as its day lasts. */
+.list { mask-image: linear-gradient(transparent, #000 0.75rem, #000 calc(100% - 2rem), transparent); padding: 0.5rem 0.75rem 1.5rem 0; scrollbar-width: thin; }
+.dated { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 0.5rem; }
+.dated + .dated { margin-top: 1.25rem; }
+.date { position: sticky; top: 0.75rem; align-self: start; padding-top: 0.25rem; }
+@media (max-width: 820px) {
+  .dated { display: block; }
+  .date { position: static; display: flex; align-items: baseline; gap: 0.5rem; padding-bottom: 0.25rem; }
+}
+/* The numbers make room at once and come back group by group. */
+@keyframes enter { from { opacity: 0; transform: translateX(-1.25rem); } }
+.entering > *, .enter { --wait: 0ms; animation: enter 320ms cubic-bezier(0.2, 0.7, 0.1, 1) var(--wait) backwards; }
+.entering > :nth-child(2) { --wait: 60ms; }
+.entering > :nth-child(n + 3) { --wait: 120ms; }
+.numbers > * { transition: opacity 260ms ease-out var(--wait), transform 320ms cubic-bezier(0.2, 0.7, 0.1, 1) var(--wait); }
+.numbers[inert] > * { opacity: 0; transform: translateX(-1.25rem); transition: opacity 110ms linear, transform 110ms ease-in; }
+@media (max-width: 820px) { .numbers[inert] { display: none; } }
+@media (prefers-reduced-motion: reduce) { .side, .side *, .entering > *, .enter, .numbers > * { animation: none !important; transition: none !important; } }
+
+/* The home page stops at each of its parts. */
+html:has(.home) { scroll-snap-type: y mandatory; scrollbar-width: none; }
+.home h1, .home h2 { font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+.home section > * { transition: opacity 420ms ease-out, translate 520ms cubic-bezier(0.2, 0.7, 0.1, 1); }
+.home section:not([data-on]) > .words { opacity: 0; translate: 0 1.25rem; }
+@media (prefers-reduced-motion: reduce) { .home section > * { transition: none !important; } }
