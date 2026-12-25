@@ -81,7 +81,7 @@ function doing(bin: number, world: World, day: Day, detail: Detail): { title: st
   const steps = Math.round(stepsIn(detail, bin, bin + 1))
   if (steps >= 100) return { title: "走路", text: `${steps} 步` }
   const app = day.states[bin] === "vr" ? "VRChat" : day.share[bin] > 0.04 ? day.fronts[bin] : undefined
-  if (!app) return { title: day.states[bin] === "unsure" ? "无法判断" : "没用设备" }
+  if (!app) return { title: day.states[bin] === "unsure" ? "状态未知" : "没用设备" }
   const inside = detail.fronts.filter((f) => f.a < b && f.b > a && f.title && f.app.toLowerCase() === app.toLowerCase()).map((f) => ({ title: f.title, ms: Math.min(b, f.b) - Math.max(a, f.a) }))
   return { title: app, text: inside.sort((x, y) => y.ms - x.ms)[0]?.title }
 }
@@ -119,7 +119,7 @@ export function PulsePanel({ hit, world, day, detail, colors, onPick, onClose }:
       <Head>最高</Head><ul>{tops.map((p, i) => row(p, i + 2))}</ul>
       <Head>最低</Head><ul>{lows.map((p, i) => row(p, i + 7))}</ul>
       {groups.length > 1 && <>
-        <Head>平均</Head>
+        <Head>各自平均</Head>
         <ul>
           {groups.map((g, i) => (
             <li key={g.name} {...reveal(i + 10, "py-1 pl-2.5")}>

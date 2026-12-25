@@ -104,7 +104,7 @@ export function Caption({ world, detail, high, told, onOpen }: { world: World; d
     setPhone(world.phone)
   })
   const look = `absolute ${high ? "top-24 small:top-28" : told ? "bottom-32 small:bottom-20" : "bottom-32"} left-1/2 w-max max-w-[min(42rem,calc(100%-2rem))] -translate-x-1/2 bg-ink px-3 py-1.5 text-center text-[15px] leading-6 text-ground hover:ring-2 hover:ring-you focus-visible:ring-2 focus-visible:ring-you focus-visible:outline-none`
-  const words = (r: Rec) => <span className="line-clamp-2 text-balance"><i className="mr-1.5 inline-block size-2.5 bg-you" /><b className="mr-3 font-semibold">{told ? `你对 ${r.label} 说` : r.label}</b>{r.text}</span>
+  const words = (r: Rec, from = r.label) => <span className="line-clamp-2 text-balance"><i className="mr-1.5 inline-block size-2.5 bg-you" /><b className="mr-3 font-semibold">{from}</b>{r.text}</span>
   if (phone?.url) return <a href={phone.url} target="_blank" rel="noreferrer" className={look}>{words(phone)}</a>
-  return now && <button type="button" onClick={() => onOpen(now)} className={`${look} cursor-pointer`}>{words(now)}</button>
+  return now && <button type="button" onClick={() => onOpen(now)} className={`${look} cursor-pointer`}>{words(now, `你对 ${now.label} 说`)}</button>
 }

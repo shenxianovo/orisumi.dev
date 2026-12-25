@@ -256,8 +256,8 @@ export function App({ stop, onFail }: { stop?: number; onFail: () => void }) {
 
       <Nav on={view} onView={(v) => go({ view: v })} tight={searching}
         home={(look) => <Link to="/" search={{}} className={look}>首页</Link>}
-        install={(look) => <a href={readme} className={look}>拿去改</a>}>
-        {moved && <button type="button" onClick={whole} className="mark mr-1 px-2.5 py-1.5 font-semibold small:fixed small:top-15 small:right-2 small:mr-0 small:px-2">看全部</button>}
+        install={(look) => <a href={readme} className={look}>拿源码改</a>}>
+        {moved && <button type="button" onClick={whole} className="mark mr-1 px-2.5 py-1.5 font-semibold small:fixed small:top-15 small:right-2 small:mr-0 small:px-2">回到全景</button>}
         {searching ? (
           <input autoFocus type="search" value={query} placeholder="搜索" aria-label="搜索" onChange={(e) => ask(e.target.value)} onBlur={() => { if (!query) setSearching(false) }}
             className="mr-2 w-60 border-b-2 border-ink bg-transparent px-1 py-1 outline-none placeholder:text-muted narrow:w-36 [&::-webkit-search-cancel-button]:hidden" />

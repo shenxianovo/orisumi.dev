@@ -9,7 +9,7 @@ import type { Hit, World } from "../world/world"
 import { useFrame } from "./frame"
 import { did } from "./sessions"
 
-const vague = "无法判断是否在用"
+const vague = "不确定是否在用"
 type Words = { title: string; time?: string; text?: string; apps?: { app: string; n: number }[]; pulse?: number; where?: string }
 
 // The span between two bins of the day shown.
@@ -30,7 +30,7 @@ function wordsOf(hit: Hit, world: World, detail: Detail | undefined, days: Day[]
     case "room": return { title: "进入控制室" }
     case "keys": return { title: hit.click ? "鼠标" : "键盘" }
     case "month": return { title: `${Number(hit.date.slice(5, 7))} 月`, time: hit.ms ? `${hours(hit.ms)} 小时` : undefined }
-    case "seen": return { title: { agents: "Agent", phone: "手机", visor: "头显", hands: "键盘和鼠标", left: "", right: "" }[hit.seen] || world.nameOf(hit.seen) }
+    case "seen": return { title: { agents: "状态屏", phone: "手机", visor: "头显", hands: "键盘和鼠标", left: "", right: "" }[hit.seen] || world.nameOf(hit.seen) }
     // As many as lie there. While the day plays their number changes from picture to picture.
     case "key": {
       const { name } = keys[hit.key]

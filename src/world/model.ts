@@ -20,7 +20,7 @@ export type Cell = {
 }
 
 export const unnamed = "未知应用"
-export const nameOf = (c: Cell) => c.app || (c.kind === "unsure" ? "无法判断" : unnamed)
+export const nameOf = (c: Cell) => c.app || (c.kind === "unsure" ? "状态未知" : unnamed)
 
 export function cellsOf(days: Day[]): Cell[] {
   const out: Cell[] = []

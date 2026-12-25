@@ -10,7 +10,7 @@ const together = (guests: Guest[]) => (guests.length ? `和 ${[...new Set(guests
 const told = (r: Rec<Visit>): Rec<Visit> => ({ ...r, note: words(duration(r.end! - r.at), together(r.more!.guests) || (r.more!.players ? `同场 ${r.more!.players} 人` : "")) })
 
 export const vrchat = track<Visit>({
-  key: "vrchat", name: "VRChat", paint: "#1d3f73", unit: "条",
+  key: "vrchat", name: "VRChat", paint: "#1d3f73", unit: "次",
   shape: { block: (r) => ({ tint: "#cfe0ff", glass: true, names: [r.text] }) },
   // Who was there then. How many there were is told of the whole visit only.
   part: (r) => told({ ...r, more: { guests: r.more!.guests.filter((g) => g.a < r.end! && g.b > r.at) } }),

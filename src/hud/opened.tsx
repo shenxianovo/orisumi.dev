@@ -40,11 +40,11 @@ const keyOf = (hit: Hit) => ("lane" in hit ? hit.lane.key : hit.kind === "cell" 
 const titleOf = (open: Open, { world, app }: Shown) => {
   switch (open.kind) {
     case "hit": return world.topic?.title
-    case "said": return "说的话"
+    case "said": return "对 AI 说"
     case "liked": return "赞过"
     case "walked": return "走路"
     case "pressed": return open.click ? "鼠标" : "键盘"
-    case "days": return { desk: "设备使用", sleep: "睡眠", span: "几点到几点" }[open.by]
+    case "days": return { desk: "设备使用", sleep: "睡眠", span: "使用时段" }[open.by]
     case "desk": return "设备使用"
     case "app": return app
   }
@@ -64,7 +64,7 @@ export function Opened({ open, picked, shown, to }: { open: Open; picked?: Rec; 
   }
   if (open.kind === "said") {
     const rows = rowsOf(view !== "day" ? scope.toReversed() : day ? [day] : [], (r) => isAgent(r.key))
-    return <Panel key="said" title="说的话" color={you} big={rows.length} unit="句" dated={view !== "day"} onClose={to.close}><Records key={`${view} ${date}`} rows={rows} named dated={view !== "day"} chosen={picked} onChoose={to.choose} onTalk={to.talk} /></Panel>
+    return <Panel key="said" title="对 AI 说" color={you} big={rows.length} unit="句" dated={view !== "day"} onClose={to.close}><Records key={`${view} ${date}`} rows={rows} named dated={view !== "day"} chosen={picked} onChoose={to.choose} onTalk={to.talk} /></Panel>
   }
   if (!day) return null
   if (open.kind === "liked") {

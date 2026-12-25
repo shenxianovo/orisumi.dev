@@ -11,14 +11,14 @@ const Line = ({ of, children }: { of: string; children: ReactNode }) => <p class
 
 const day: Place = { view: "day", day: homeDay }
 const big = "text-[clamp(1.9rem,3.6vw,3.4rem)] leading-[1.18]"
-const text = "max-w-(--wide,23em) text-[17px] leading-8 small:text-[15px] small:leading-7"
+const text = "max-w-(--wide,23em) text-pretty text-[17px] leading-8 small:text-[15px] small:leading-7"
 
 const parts: { name: string; place: Place; words: ReactNode }[] = [
   {
     name: "Orisumi", place: day, words: <>
       <h1 className="text-[clamp(2.2rem,4.6vw,4.4rem)] leading-[1.14]">智能了解全世界，<br />唯独不了解你。</h1>
-      <p className={text}>Orisumi 在你的电脑上自动记下用过的应用、键鼠、跟 AI 的对话和作息，给 AI 读，也给你自己回看。</p>
-      <p className="flex flex-wrap gap-3"><Enter to={day}>打开示例</Enter><Out to={readme} className="mark resting inline-block px-5 py-2.5 text-base font-semibold">拿去改</Out></p>
+      <p className={text}>Orisumi 在你电脑上自动记下用过的应用、键鼠操作、跟 AI 的对话和作息，给 AI 读，也给自己回看。</p>
+      <p className="flex flex-wrap gap-3"><Enter to={day}>打开示例</Enter><Out to={readme} className="mark resting inline-block px-5 py-2.5 text-base font-semibold">拿源码改</Out></p>
       <p className="text-[13px] leading-6 text-muted">示例数据：作息和用量来自真实的日子，<br className="small:hidden" />日期换过，文字和名字都是虚构的。</p>
     </>,
   },
@@ -37,18 +37,19 @@ const parts: { name: string; place: Place; words: ReactNode }[] = [
   {
     name: "控制室", place: day, words: <>
       <h2 className={big}>23:01，<br />你在干什么</h2>
-      <p className={`${text} [--wide:18em] small:[--wide:23em]`}>两台电脑各开着哪个窗口、按了哪个键、心率多少，都能按原速重放。</p>
+      <p className={`${text} [--wide:18em] small:[--wide:23em]`}>每台电脑开着哪个窗口、按了哪个键、心率多少，都能按原速重放。</p>
     </>,
   },
   {
     name: "给 AI 读", place: day, words: <>
       <h2 className={big}>你能看的，<br />AI 也能读</h2>
-      <p className={text}>记录都在本地 SQLite 里，Agent 用命令行就能查。采集器是照我自己的习惯写的，让你的 Agent 改成你的。</p>
+      <p className={text}>记录都在本地 SQLite 里，Agent 用命令行就能查。</p>
       <div className="max-w-[35rem] space-y-2 border-t-2 border-ink pt-4 text-[15px] leading-7 small:text-[13px] small:leading-6">
         <Line of="你">12 月 6 日我都干了什么？</Line>
         <Line of="Agent"><code className="block font-mono text-[13px] text-muted small:text-[11px] small:tracking-tight">orisumi day --date 2026-12-06</code><code className="block font-mono text-[13px] text-muted small:text-[11px] small:tracking-tight">orisumi said --from 2026-12-06 --to 2026-12-06</code><span className="mt-2 block">用了 12 小时 23 分钟设备，跟 AI 说了 228 句话，聊得最多的是整理照片。打了 13 局 VALORANT，前一晚睡了 7 小时 8 分钟。</span></Line>
       </div>
-      <p className="flex flex-wrap gap-3"><Out to={readme} className={strong}>拿去改</Out><Out to={docs} className="mark resting inline-block px-5 py-2.5 text-base font-semibold">文档</Out></p>
+      <p className={`${text} [--wide:30em]`}>采集器是按我的设备和习惯写的，让你的 Agent 照着改。</p>
+      <p className="flex flex-wrap gap-3"><Out to={readme} className={strong}>拿源码改</Out><Out to={docs} className="mark resting inline-block px-5 py-2.5 text-base font-semibold">文档</Out></p>
     </>,
   },
 ]

@@ -39,8 +39,8 @@ export function Figure({ label, color, children, note, wide = "", on, onClick }:
 
 // The hours on any device. Of some days only the app in front is known.
 const AtDesk = ({ label, ms, of, onClick }: { label: string; ms: number; of: Day[]; onClick: () => void }) => (
-  <Figure label={label} onClick={ms ? onClick : undefined} note={ms && guessed(of) ? "按键鼠估算" : undefined}>
-    {ms ? <Amount ms={ms} /> : <span className="text-[15px] leading-[30px]">无法判断</span>}
+  <Figure label={label} onClick={ms ? onClick : undefined} note={ms && guessed(of) ? "据键鼠估算" : undefined}>
+    {ms ? <Amount ms={ms} /> : <span className="text-[15px] leading-[30px]">时长未知</span>}
   </Figure>
 )
 
@@ -61,7 +61,7 @@ export function DayFigures({ day, detail, onDesk, onSleep, onSaid, onPulse, onPr
     <div className={figures}>
       {(day.activeMs > 0 || day.unsureApps.size > 0) && <AtDesk label="设备使用" ms={day.activeMs} of={[day]} onClick={onDesk} />}
       {day.asleepMs > 0 && <Figure label="睡眠" color={tone.rem} onClick={detail && onSleep}><Amount ms={day.asleepMs} /></Figure>}
-      {said > 0 && <Figure label="说的话" color={you} onClick={onSaid}><Count n={said} unit="句" /></Figure>}
+      {said > 0 && <Figure label="对 AI 说" color={you} onClick={onSaid}><Count n={said} unit="句" /></Figure>}
       {beats.length > 0 && <Figure label="心率" color={tone.heart} onClick={onPulse}><Count n={slow === fast ? slow : `${slow}–${fast}`} /></Figure>}
       {typed > 0 && <Figure label="键盘" onClick={() => onPressed(false)}><Count n={typed} unit="次" /></Figure>}
       {clicked > 0 && <Figure label="鼠标" onClick={() => onPressed(true)}><Count n={clicked} unit="次" /></Figure>}
@@ -81,8 +81,8 @@ export function RangeFigures({ days, onSaid, onDays }: { days: Day[]; onSaid: ()
     <div className={figures}>
       {(whole.length > 0 || unsure) && <AtDesk label="平均每天设备使用" ms={mean(whole.map((d) => d.activeMs))} of={whole} onClick={() => onDays("desk")} />}
       {nights.length > 0 && <Figure label="平均睡眠" color={tone.rem} onClick={() => onDays("sleep")}><Amount ms={mean(nights.map((d) => d.asleepMs))} /></Figure>}
-      {begin !== undefined && finish !== undefined && <Figure label="通常从几点到几点" wide="col-span-2" onClick={() => onDays("span")}><Count n={`${atBin(begin)}–${atBin(finish)}`} /></Figure>}
-      {said > 0 && <Figure label="说的话" color={you} onClick={onSaid}><Count n={said} unit="句" /></Figure>}
+      {begin !== undefined && finish !== undefined && <Figure label="通常使用时段" wide="col-span-2" onClick={() => onDays("span")}><Count n={`${atBin(begin)}–${atBin(finish)}`} /></Figure>}
+      {said > 0 && <Figure label="对 AI 说" color={you} onClick={onSaid}><Count n={said} unit="句" /></Figure>}
     </div>
   )
 }
@@ -163,5 +163,5 @@ export function Title({ big, children, up, onUp, onBack, onNext }: { big: string
 }
 
 export function Today({ date, onToday }: { date: string; onToday: () => void }) {
-  return <>{weekdayName(date)}{date === thisDay() ? <span className="bg-you px-1.5 text-xs leading-5 text-black">今天</span> : <button type="button" className="mark border border-line px-1.5 text-xs leading-[18px]" onClick={onToday}>回到今天</button>}</>
+  return <>{weekdayName(date)}{date === thisDay() ? <span className="bg-you px-1.5 text-xs leading-5 text-black">最后一天</span> : <button type="button" className="mark border border-line px-1.5 text-xs leading-[18px]" onClick={onToday}>回到最后一天</button>}</>
 }

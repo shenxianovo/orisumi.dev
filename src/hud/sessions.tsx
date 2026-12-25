@@ -30,7 +30,7 @@ export function Sessions({ world, day, lane, chosen, record, onSession, onChoose
           {s.records.length > 0 && <Records rows={s.records.map((record) => ({ day, record }))} untitled after={i + 1} chosen={record} onChoose={onChoose} onTalk={onTalk} />}
         </section>
       ))}
-      {sent.length > 0 && <h3 {...reveal(own.length + 1, `px-1.5 pb-1 text-xs text-muted ${own.length ? "pt-3" : ""}`)}>派来的 {sent.length} 个</h3>}
+      {sent.length > 0 && <h3 {...reveal(own.length + 1, `px-1.5 pb-1 text-xs text-muted ${own.length ? "pt-3" : ""}`)}>Agent 派的 {sent.length} 个</h3>}
       {sent.map((s, i) => line(s, own.length + i))}
     </div>
   )

@@ -51,12 +51,12 @@ export function DeskPanel({ world, day, detail, devices, colors, picked, onPick,
   const below = {
     all: phone.activeMs ? [`电脑 ${duration(computer.activeMs)}`, `手机 ${duration(phone.activeMs)}`, together >= 60_000 && `同时 ${duration(together)}`] : each.length > 1 ? each : [],
     computer: each.length > 1 ? each : [],
-    phone: ["有记录", ...seen.map(([a, b]) => `${clock(a)}–${clock(b)}`)],
+    phone: ["采集时段", ...seen.map(([a, b]) => `${clock(a)}–${clock(b)}`)],
   }[on].filter(Boolean).join("　")
   const apps = on === "all" ? [] : appsOf([shown]).filter((a, i) => !i || a.ms >= 60_000).slice(0, 8)
   const title = phone.activeMs ? (Object.keys(names) as On[]).map((key) => <button key={key} type="button" aria-pressed={key === on} onClick={() => setWanted(key)} className={`mark -my-1 mr-1.5 border-b-3 py-0.5 ${key === on ? "border-you" : "border-transparent font-normal text-muted"}`}>{names[key]}</button>) : names.all
   return (
-    <Panel title={title} big={shown.activeMs < 3_600_000 ? Math.floor(shown.activeMs / 60_000) : hours(shown.activeMs)} unit={shown.activeMs < 3_600_000 ? "分" : "小时"} note={on !== "phone" && guessed([day]) && "按键鼠估算"} below={below} onClose={onClose}>
+    <Panel title={title} big={shown.activeMs < 3_600_000 ? Math.floor(shown.activeMs / 60_000) : hours(shown.activeMs)} unit={shown.activeMs < 3_600_000 ? "分" : "小时"} note={on !== "phone" && guessed([day]) && "据键鼠估算"} below={below} onClose={onClose}>
       {apps.length > 0 && (
         <ul key={`${on} apps`} className="mb-5 space-y-1 pr-1.5">
           {apps.map((a, i) => (
@@ -105,7 +105,7 @@ export function DaysPanel({ days, by, onBy, onDay, onClose }: { days: Day[]; by:
   const { begin, finish } = typical(days)
   const rest = (d: Day) => /[六日]/.test(weekdayName(d.date))
   const apart = [list.filter((d) => !rest(d)), list.filter(rest)]
-  const tabs: [By, string, boolean][] = [["desk", "设备使用", whole.length > 0], ["sleep", "睡眠", nights.length > 0], ["span", "几点到几点", whole.length > 0]]
+  const tabs: [By, string, boolean][] = [["desk", "设备使用", whole.length > 0], ["sleep", "睡眠", nights.length > 0], ["span", "使用时段", whole.length > 0]]
   const title = tabs.filter(([key, , there]) => there || key === by).map(([key, name]) => <button key={key} type="button" aria-pressed={key === by} onClick={() => { onBy(key); setTurned(false) }} className={`mark -my-1 mr-1.5 border-b-3 py-0.5 ${key === by ? "border-you" : "border-transparent font-normal text-muted"}`}>{name}</button>)
   if (!list.length) return <Panel title={title} onClose={onClose}><p className="text-muted">没有记录</p></Panel>
   return (
@@ -171,7 +171,7 @@ export function AppPanel({ app, days, colors, onDay, onMonth, onSite, onClose }:
         {longest.ms >= 600_000 && fact("最长的一次", `${clock(longest.at)} 起 ${duration(longest.ms)}`, longest.date, 4)}
       </ul>
       <div className="mt-3"><Sites days={days} app={app.name} most={12} onSite={onSite} /></div>
-      <button type="button" onClick={onMonth} className="mark mt-3 -ml-1.5 px-1.5 py-1 font-semibold">在一个月里看 ›</button>
+      <button type="button" onClick={onMonth} className="mark mt-3 -ml-1.5 px-1.5 py-1 font-semibold">在「一个月」里看 ›</button>
     </Panel>
   )
 }

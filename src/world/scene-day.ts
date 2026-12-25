@@ -346,7 +346,7 @@ export class DayParts {
     })
     const [own, sent] = [false, true].map((sent) => rows.filter((r) => r.sent === sent)), middle = (list: Row[]) => (list[0].z + list.at(-1)!.z) / 2
     this.names.push(label(lane.name, own.length ? middle(own) : middle(sent) - 0.8))
-    if (sent.length) this.labels.push(label(`派来的 ${sent.reduce((n, r) => n + r.sessions.length, 0)} 个`, own.length ? middle(sent) : middle(sent) + 0.8, { size: 1, color: tone.soft }))
+    if (sent.length) this.labels.push(label(`Agent 派的 ${sent.reduce((n, r) => n + r.sessions.length, 0)} 个`, own.length ? middle(sent) : middle(sent) + 0.8, { size: 1, color: tone.soft }))
   }
 
   // As long as it took, in the pieces it came in, and with the longest of its names that has room on it.
