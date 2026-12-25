@@ -101,4 +101,4 @@ export function isDate(value: string) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(time) && new Date(time).toISOString().startsWith(value)
 }
 
-export const code = "https://github.com/shenxianovo/Orisumi", readme = `${code}#readme`, docs = `${code}/blob/main/Docs/content/docs/overview/index.mdx`
+export const code = "https://github.com/shenxianovo/Orisumi", readme = `${code}#readme`, docs = "https://docs.orisumi.dev/"
